@@ -17601,7 +17601,7 @@ Returns 0 if i &lt; -31, or all sign bits if i &gt; 31.</string>
             <key>sleep</key>
             <real>0.0</real>
             <key>tooltip</key>
-            <string>Returns the normalized unit vector pointing the same direction as vec. If &lt;0, 0, 0&gt;, return &lt;NaN, NaN, NaN&gt;.</string>
+            <string>Returns the normalized unit vector pointing the same direction as vec. If &lt;0, 0, 0&gt;, return &lt;nan, nan, nan&gt;. Use ll.VecNorm if you want &lt;0, 0, 0&gt; to return &lt;0, 0, 0&gt;</string>
          </map>
          <key>vector.sign</key>
          <map>
@@ -31963,8 +31963,6 @@ Returns 0 if i &lt; -31, or all sign bits if i &gt; 31.</string>
                   </map>
                </map>
             </array>
-            <key>deprecated</key>
-            <boolean>true</boolean>
             <key>energy</key>
             <real>10.0</real>
             <key>return</key>
@@ -31972,7 +31970,7 @@ Returns 0 if i &lt; -31, or all sign bits if i &gt; 31.</string>
             <key>sleep</key>
             <real>0.0</real>
             <key>tooltip</key>
-            <string>Returns the normalized unit vector pointing the same direction as vec. If &lt;0, 0, 0&gt;, return &lt;0, 0, 0&gt;.</string>
+            <string>Returns the normalized unit vector pointing the same direction as vec. If &lt;0, 0, 0&gt;, return &lt;0, 0, 0&gt;. In Lua, vector.normalize is a bit faster (fastcall), but &lt;0, 0, 0&gt; returns &lt;nan, nan, nan&gt;</string>
          </map>
          <key>ll.VerifyRSA</key>
          <map>

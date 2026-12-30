@@ -25171,7 +25171,7 @@ If another state is defined before the default state, the compiler will report a
             <key>sleep</key>
             <real>0.0</real>
             <key>tooltip</key>
-            <string>Returns the normalized unit vector pointing the same direction as vec. If &lt;0, 0, 0&gt;, return &lt;0, 0, 0&gt;.</string>
+            <string>Returns the normalized unit vector pointing the same direction as vec. If &lt;0, 0, 0&gt;, return &lt;0, 0, 0&gt;. In Lua, vector.normalize is a bit faster (fastcall), but &lt;0, 0, 0&gt; returns &lt;nan, nan, nan&gt;</string>
          </map>
          <key>llVerifyRSA</key>
          <map>

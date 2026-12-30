@@ -6661,7 +6661,8 @@ globals:
         display: vector
     must_use: true
     description: Returns the normalized unit vector pointing the same direction as
-      vec. If <0, 0, 0>, return <NaN, NaN, NaN>.
+      vec. If <0, 0, 0>, return <nan, nan, nan>. Use ll.VecNorm if you want <0, 0,
+      0> to return <0, 0, 0>
   vector.cross:
     args:
     - type:
@@ -10488,16 +10489,13 @@ globals:
     must_use: true
     description: Returns the magnitude (geometric length) of vec.
   ll.VecNorm:
-    deprecated:
-      message: Use 'vector.normalize' instead. It's a fastcall.
-      replace:
-      - vector.normalize(%1)
     args:
     - type:
         display: vector
     must_use: true
     description: Returns the normalized unit vector pointing the same direction as
-      vec. If <0, 0, 0>, return <0, 0, 0>.
+      vec. If <0, 0, 0>, return <0, 0, 0>. In Lua, vector.normalize is a bit faster
+      (fastcall), but <0, 0, 0> returns <nan, nan, nan>
   ll.VerifyRSA:
     args:
     - type: string
@@ -15809,13 +15807,15 @@ globals:
   llcompat.VecNorm:
     deprecated:
       message: Returns the normalized unit vector pointing the same direction as vec.
-        If <0, 0, 0>, return <0, 0, 0>.
+        If <0, 0, 0>, return <0, 0, 0>. In Lua, vector.normalize is a bit faster (fastcall),
+        but <0, 0, 0> returns <nan, nan, nan>
     args:
     - type:
         display: vector
     must_use: true
     description: Returns the normalized unit vector pointing the same direction as
-      vec. If <0, 0, 0>, return <0, 0, 0>.
+      vec. If <0, 0, 0>, return <0, 0, 0>. In Lua, vector.normalize is a bit faster
+      (fastcall), but <0, 0, 0> returns <nan, nan, nan>
   llcompat.VerifyRSA:
     deprecated:
       message: Returns TRUE if the Base64-formatted signature is verified as valid

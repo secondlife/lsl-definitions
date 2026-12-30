@@ -18544,17 +18544,13 @@ functions:
     - vec:
         tooltip: Vector to normalize.
         type: vector
-    slua-deprecated:
-      use: vector.normalize
-      reason: It's a fastcall.
-      selene-replace: ["vector.normalize(%1)"]
     energy: 10.0
     func-id: 13
     pure: true
     return: vector
     sleep: 0.0
     tooltip: Returns the normalized unit vector pointing the same direction as vec.
-      If <0, 0, 0>, return <0, 0, 0>.
+      If <0, 0, 0>, return <0, 0, 0>. In Lua, vector.normalize is a bit faster (fastcall), but <0, 0, 0> returns <nan, nan, nan>
     categories:
       - math
       - math_3d

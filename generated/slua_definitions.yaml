@@ -2360,18 +2360,6 @@ modules:
     return-type: number
     comment: Reads a signed 32-bit integer from the buffer at the given offset.
     must-use: true
-  - name: readinteger
-    parameters:
-    - name: b
-      type: buffer
-      comment: Buffer to read from.
-    - name: offset
-      type: number
-      comment: Byte offset to read from.
-    return-type: integer
-    comment: Reads a signed or unsigned 64-bit integer from the buffer at the given
-      offset.
-    must-use: true
   - name: readu32
     parameters:
     - name: b
@@ -2470,20 +2458,6 @@ modules:
       type: number
       comment: Value to write.
     comment: Writes a signed 32-bit integer to the buffer at the given offset.
-  - name: writeinteger
-    parameters:
-    - name: b
-      type: buffer
-      comment: Buffer to write to.
-      observes: write
-    - name: offset
-      type: number
-      comment: Byte offset to write at.
-    - name: value
-      type: integer
-      comment: Value to write.
-    comment: Writes a signed or unsigned 64-bit integer to the buffer at the given
-      offset.
   - name: writeu32
     parameters:
     - name: b
@@ -2759,455 +2733,6 @@ modules:
         default-value: 1
       return-type: string
       comment: Returns a string with a traceback of the current call stack.
-    must-use: true
-- name: integer
-  comment: 64-bit integer operations library.
-  constants:
-  - name: maxsigned
-    type: integer
-    value: 9_223_372_036_854_775_807i
-    comment: The most positive signed int64 (2^63-1).
-  - name: minsigned
-    type: integer
-    value: -9_223_372_036_854_775_808i
-    comment: The most negative signed int64 (-2^63).
-  functions:
-  - name: add
-    parameters:
-    - name: int1
-      type: integer
-      comment: Left integer addend.
-    - name: int2
-      type: integer
-      comment: Right integer addend.
-    return-type: integer
-    comment: Returns the sum of two 64-bit integers (signed or unsigned), wrapping
-      on overflow.
-    must-use: true
-  - name: arshift
-    parameters:
-    - name: val
-      type: integer
-      comment: Integer to shift.
-    - name: i
-      type: integer
-      comment: Number of bits to shift.
-    return-type: integer
-    comment: 'Returns val shifted by i bits to the right. If i is negative, a left
-      shift is performed.
-
-      Does an arithmetic shift: The most significant bit of n is propagated during
-      the shift.'
-    must-use: true
-  - name: band
-    parameters:
-    - name: '...'
-      type: '...integer'
-      comment: Integers to perform bitwise AND on.
-    return-type: integer
-    comment: Returns the bitwise AND of the given integers.
-    must-use: true
-  - name: bnot
-    parameters:
-    - name: val
-      type: integer
-      comment: Integer to negate.
-    return-type: integer
-    comment: Returns the bitwise negation of val.
-    must-use: true
-  - name: bor
-    parameters:
-    - name: '...'
-      type: '...integer'
-      comment: Integers to perform bitwise OR on.
-    return-type: integer
-    comment: Returns the bitwise OR of the given integers.
-    must-use: true
-  - name: bxor
-    parameters:
-    - name: '...'
-      type: '...integer'
-      comment: Integers to perform bitwise XOR on.
-    return-type: integer
-    comment: Returns the bitwise XOR of the given integers.
-    must-use: true
-  - name: bswap
-    parameters:
-    - name: val
-      type: integer
-      comment: Integer whose byte order will be swapped.
-    return-type: integer
-    comment: Returns val with its bytes swapped to the reverse order.
-    must-use: true
-  - name: btest
-    parameters:
-    - name: '...'
-      type: '...integer'
-      comment: Integers to perform bitwise AND on.
-    return-type: boolean
-    comment: Returns true if the bitwise AND of the given integers is non-zero.
-    must-use: true
-  - name: clamp
-    parameters:
-    - name: val
-      type: integer
-      comment: Integer to clamp.
-    - name: min
-      type: integer
-      comment: Minimum allowable integer.
-    - name: max
-      type: integer
-      comment: Maximum allowable integer.
-    return-type: integer
-    comment: Returns val clamped between min and max. Raises an error if min is greater
-      than max.
-    must-use: true
-  - name: countlz
-    parameters:
-    - name: val
-      type: integer
-      comment: Integer to count leading zeros in.
-    return-type: integer
-    comment: Returns the count of val's leading zeros.
-    must-use: true
-  - name: countrz
-    parameters:
-    - name: val
-      type: integer
-      comment: Integer to count trailing zeros in.
-    return-type: integer
-    comment: Returns the count of val's trailing zeros.
-    must-use: true
-  - name: create
-    parameters:
-    - name: val
-      type: number
-      comment: Number to convert to an integer.
-    return-type: integer?
-    comment: Returns number val converted to an integer. Returns nil if it has a fractional
-      part, is out of range, or is NaN.
-    must-use: true
-  - name: div
-    parameters:
-    - name: dividend
-      type: integer
-      comment: Integer dividend.
-    - name: divisor
-      type: integer
-      comment: Integer divisor.
-    return-type: integer
-    comment: Returns dividend / divisor (signed), rounding toward zero. Raises an
-      error if divisor is zero.
-    must-use: true
-  - name: extract
-    parameters:
-    - name: src
-      type: integer
-      comment: Integer to extract from.
-    - name: field
-      type: integer
-      comment: Starting bit index, zero-based
-    - name: width
-      type: integer?
-      comment: Number of bits to extract, or 1 if omitted.
-      default-value: 1
-    return-type: integer
-    comment: Returns width bits from src, starting from bit index field. Raises an
-      error if the selected bit range is goes outside the range [0, 63].
-    must-use: true
-  - name: fromstring
-    parameters:
-    - name: value
-      type: string
-      comment: String to convert to an integer.
-    - name: base
-      type: number?
-      comment: Base for the conversion.
-      default-value: 10
-    return-type: integer?
-    comment: Converts the input string to an integer in the specified base. Returns
-      nil if not an integer.
-    must-use: true
-  - name: ge
-    parameters:
-    - name: int1
-      type: integer
-      comment: Left integer to compare.
-    - name: int2
-      type: integer
-      comment: Right integer to compare.
-    return-type: boolean
-    comment: Returns true if int1 >= int2 (signed).
-    must-use: true
-  - name: gt
-    parameters:
-    - name: int1
-      type: integer
-      comment: Left integer to compare.
-    - name: int2
-      type: integer
-      comment: Right integer to compare.
-    return-type: boolean
-    comment: Returns true if int1 > int2 (signed).
-    must-use: true
-  - name: idiv
-    parameters:
-    - name: dividend
-      type: integer
-      comment: Integer dividend.
-    - name: divisor
-      type: integer
-      comment: Integer divisor.
-    return-type: integer
-    comment: Returns dividend / divisor (signed), rounding toward negative infinity.
-      Raises an error if divisor is zero.
-    must-use: true
-  - name: le
-    parameters:
-    - name: int1
-      type: integer
-      comment: Left integer to compare.
-    - name: int2
-      type: integer
-      comment: Right integer to compare.
-    return-type: boolean
-    comment: Returns true if int1 <= int2 (signed).
-    must-use: true
-  - name: lt
-    parameters:
-    - name: int1
-      type: integer
-      comment: Left integer to compare.
-    - name: int2
-      type: integer
-      comment: Right integer to compare.
-    return-type: boolean
-    comment: Returns true if int1 < int2 (signed).
-    must-use: true
-  - name: lrotate
-    parameters:
-    - name: val
-      type: integer
-      comment: Integer to rotate.
-    - name: i
-      type: integer
-      comment: Number of bits to rotate.
-    return-type: integer
-    comment: Returns val rotated by i bits to the left. If i is negative, a right
-      rotate is performed.
-    must-use: true
-  - name: lshift
-    parameters:
-    - name: val
-      type: integer
-      comment: Integer to shift.
-    - name: i
-      type: integer
-      comment: Number of bits to shift.
-    return-type: integer
-    comment: Returns val shifted by i bits to the left. If i is negative, a right
-      shift is performed. Returns 0 if i is outside the [-63, 63] range.
-    must-use: true
-  - name: max
-    parameters:
-    - name: val
-      type: integer
-      comment: Integer to find the maximum from.
-    - name: '...'
-      type: '...integer'
-      comment: Integers to find the maximum from.
-      optional: false
-    return-type: integer
-    comment: Returns the maximum value from the given integers (signed).
-    must-use: true
-  - name: min
-    parameters:
-    - name: val
-      type: integer
-      comment: Integer to find the minimum from.
-    - name: '...'
-      type: '...integer'
-      comment: Integers to find the minimum from.
-      optional: false
-    return-type: integer
-    comment: Returns the minimum value from the given integers (signed).
-    must-use: true
-  - name: mod
-    parameters:
-    - name: dividend
-      type: integer
-      comment: Integer dividend.
-    - name: divisor
-      type: integer
-      comment: Integer divisor.
-    return-type: integer
-    comment: Returns the remainder of dividend / divisor (signed). The result always
-      has the same sign as the divisor. Raises an error if divisor is zero.
-    must-use: true
-  - name: mul
-    parameters:
-    - name: int1
-      type: integer
-      comment: Left integer factor.
-    - name: int2
-      type: integer
-      comment: Right integer factor.
-    return-type: integer
-    comment: Returns the product of two 64-bit integers (signed or unsigned), wrapping
-      on overflow.
-    must-use: true
-  - name: neg
-    parameters:
-    - name: val
-      type: integer
-      comment: Integer to negate.
-    return-type: integer
-    comment: Returns the negation of val. integer.neg(integer.minsigned) == integer.minsigned
-      due to overflow.
-    must-use: true
-  - name: rem
-    parameters:
-    - name: dividend
-      type: integer
-      comment: Integer dividend.
-    - name: divisor
-      type: integer
-      comment: Integer divisor.
-    return-type: integer
-    comment: Returns the remainder of dividend / divisor (signed). The result always
-      has the same sign as the dividend. Raises an error if divisor is zero.
-    must-use: true
-  - name: replace
-    parameters:
-    - name: dst
-      type: integer
-      comment: Integer to replace bits in.
-    - name: src
-      type: integer
-      comment: Integer containing the replacement bits.
-    - name: field
-      type: integer
-      comment: Starting bit index, zero-based
-    - name: width
-      type: integer?
-      comment: Number of bits to replace, or 1 if omitted.
-      default-value: 1
-    return-type: integer
-    comment: Returns dst with width bits replaced from src, starting from bit index
-      field. Raises an error if the selected bit range goes outside the range [0,
-      63].
-    must-use: true
-  - name: rrotate
-    parameters:
-    - name: val
-      type: integer
-      comment: Integer to rotate.
-    - name: i
-      type: integer
-      comment: Number of bits to rotate.
-    return-type: integer
-    comment: Returns val rotated by i bits to the right. If i is negative, a left
-      rotate is performed.
-    must-use: true
-  - name: rshift
-    parameters:
-    - name: val
-      type: integer
-      comment: Integer to shift.
-    - name: i
-      type: integer
-      comment: Number of bits to shift.
-    return-type: integer
-    comment: Returns val shifted by i bits to the right. If i is negative, a left
-      shift is performed. Returns 0 if i is outside the [-63, 63] range.
-    must-use: true
-  - name: sub
-    parameters:
-    - name: int1
-      type: integer
-      comment: Integer to subtract from.
-    - name: int2
-      type: integer
-      comment: Integer to subtract.
-    return-type: integer
-    comment: Returns the difference between two 64-bit integers (signed or unsigned),
-      wrapping on overflow.
-    must-use: true
-  - name: tonumber
-    parameters:
-    - name: val
-      type: integer
-      comment: Integer to convert to a number.
-    return-type: number
-    comment: Returns the nearest float64 to the given int64. Is inexact above 2^53.
-    must-use: true
-  - name: udiv
-    parameters:
-    - name: dividend
-      type: integer
-      comment: Integer dividend.
-    - name: divisor
-      type: integer
-      comment: Integer divisor.
-    return-type: integer
-    comment: Returns dividend / divisor (unsigned), rounding toward negative infinity.
-      Raises an error if divisor is zero.
-    must-use: true
-  - name: uge
-    parameters:
-    - name: int1
-      type: integer
-      comment: Left integer to compare.
-    - name: int2
-      type: integer
-      comment: Right integer to compare.
-    return-type: boolean
-    comment: Returns true if int1 >= int2 (unsigned).
-    must-use: true
-  - name: ugt
-    parameters:
-    - name: int1
-      type: integer
-      comment: Left integer to compare.
-    - name: int2
-      type: integer
-      comment: Right integer to compare.
-    return-type: boolean
-    comment: Returns true if int1 > int2 (unsigned).
-    must-use: true
-  - name: ule
-    parameters:
-    - name: int1
-      type: integer
-      comment: Left integer to compare.
-    - name: int2
-      type: integer
-      comment: Right integer to compare.
-    return-type: boolean
-    comment: Returns true if int1 <= int2 (unsigned).
-    must-use: true
-  - name: ult
-    parameters:
-    - name: int1
-      type: integer
-      comment: Left integer to compare.
-    - name: int2
-      type: integer
-      comment: Right integer to compare.
-    return-type: boolean
-    comment: Returns true if int1 < int2 (unsigned).
-    must-use: true
-  - name: urem
-    parameters:
-    - name: dividend
-      type: integer
-      comment: Integer dividend.
-    - name: divisor
-      type: integer
-      comment: Integer divisor.
-    return-type: integer
-    comment: Returns the remainder of dividend / divisor (unsigned). Raises an error
-      if divisor is zero.
     must-use: true
 - name: llbase64
   comment: Base64 encoding/decoding library.
@@ -4662,7 +4187,8 @@ modules:
       comment: Vector to normalize.
     return-type: vector
     comment: Returns the normalized unit vector pointing the same direction as vec.
-      If <0, 0, 0>, return <NaN, NaN, NaN>.
+      If <0, 0, 0>, return <nan, nan, nan>. Use ll.VecNorm if you want <0, 0, 0> to
+      return <0, 0, 0>
     must-use: true
   - name: cross
     parameters:
@@ -10296,12 +9822,8 @@ modules:
       comment: Vector to normalize.
     return-type: vector
     comment: Returns the normalized unit vector pointing the same direction as vec.
-      If <0, 0, 0>, return <0, 0, 0>.
-    deprecated:
-      reason: It's a fastcall.
-      use: vector.normalize
-      selene-replace:
-      - vector.normalize(%1)
+      If <0, 0, 0>, return <0, 0, 0>. In Lua, vector.normalize is a bit faster (fastcall),
+      but <0, 0, 0> returns <nan, nan, nan>
     must-use: true
   - name: VerifyRSA
     parameters:
@@ -16197,7 +15719,8 @@ modules:
       comment: Vector to normalize.
     return-type: vector
     comment: Returns the normalized unit vector pointing the same direction as vec.
-      If <0, 0, 0>, return <0, 0, 0>.
+      If <0, 0, 0>, return <0, 0, 0>. In Lua, vector.normalize is a bit faster (fastcall),
+      but <0, 0, 0> returns <nan, nan, nan>
     deprecated: true
     must-use: true
   - name: VerifyRSA
@@ -20407,6 +19930,11 @@ constants:
   value: '0x0010'
   comment: Rez flag causing the object to die/delete if it attempts to enter an unauthorized
     parcel.
+- name: REZ_FLAG_DIE_ON_NO_REZZER
+  type: number
+  value: '0x0100'
+  comment: Rez flag causing the object to die if the rezzing object or agent is not
+    present.
 - name: REZ_FLAG_NO_COLLIDE_FAMILY
   type: number
   value: '0x0040'
@@ -20684,6 +20212,10 @@ constants:
   type: number
   value: '0'
   comment: Environmental setting for the ambient color used in the scene.
+- name: SKY_AMBIENT_SKY_SATURATION
+  type: number
+  value: '25'
+  comment: Environmental setting controlling the saturation of ambient sky lighting.
 - name: SKY_BLUE
   type: number
   value: '22'
@@ -20699,6 +20231,11 @@ constants:
   value: '19'
   comment: Environmental setting containing the inventory name or UUID of the texture
     used for the clouds.
+- name: SKY_COLORGRADE_LUT
+  type: number
+  value: '33'
+  comment: Environmental setting containing the inventory name or UUID of the color
+    grading LUT texture applied when SKY_HDR_TONEMAPPER is SKY_TONEMAPPER_LUT.
 - name: SKY_DENSITY_PROFILE_COUNTS
   type: number
   value: '3'
@@ -20722,6 +20259,28 @@ constants:
   value: '23'
   comment: Environmental setting containing the values used to calculate the light
     scattering impact of blue density and blue horizon on the scene.
+- name: SKY_HDR_MAX
+  type: number
+  value: '28'
+  comment: Environmental setting for the maximum HDR exposure, in EV.
+- name: SKY_HDR_MIN
+  type: number
+  value: '29'
+  comment: Environmental setting for the minimum HDR exposure, in EV.
+- name: SKY_HDR_OFFSET
+  type: number
+  value: '27'
+  comment: Environmental setting for the HDR exposure offset, in EV.
+- name: SKY_HDR_TONEMAPPER
+  type: number
+  value: '30'
+  comment: Environmental setting selecting the tonemapper, one of SKY_TONEMAPPER_PBR_NEUTRAL,
+    SKY_TONEMAPPER_ACES, or SKY_TONEMAPPER_LUT.
+- name: SKY_HDR_TONEMAPPER_AMOUNT
+  type: number
+  value: '31'
+  comment: Environmental setting for the mix between linear tonemapping (0) and the
+    selected tonemapper (1).
 - name: SKY_LIGHT
   type: number
   value: '8'
@@ -20771,6 +20330,10 @@ constants:
   value: '14'
   comment: 'Environmental sun parameters: rotation, scale, color, is_default_texture,
     direction vector, ambient color, and diffuse color.'
+- name: SKY_SUN_BRIGHTNESS
+  type: number
+  value: '26'
+  comment: Environmental setting for the brightness of the sun in lux.
 - name: SKY_SUN_TEXTURE
   type: number
   value: '21'
@@ -20781,11 +20344,30 @@ constants:
   value: '1'
   comment: Environmental check returning 1 if the sky textures are set to their default
     values, or 0 if they use custom textures.
+- name: SKY_TONEMAPPER_ACES
+  type: number
+  value: '1'
+  comment: Tonemapper setting for SKY_HDR_TONEMAPPER selecting the ACES tonemapper.
+- name: SKY_TONEMAPPER_LUT
+  type: number
+  value: '2'
+  comment: Tonemapper setting for SKY_HDR_TONEMAPPER applying the color grading LUT
+    texture set by SKY_COLORGRADE_LUT.
+- name: SKY_TONEMAPPER_PBR_NEUTRAL
+  type: number
+  value: '0'
+  comment: Tonemapper setting for SKY_HDR_TONEMAPPER selecting the Khronos PBR Neutral
+    tonemapper.
 - name: SKY_TRACKS
   type: number
   value: '15'
   comment: Environmental setting containing the track altitudes used for sky transitions
     in the region.
+- name: SKY_VERSION
+  type: number
+  value: '32'
+  comment: Environmental setting containing the sky settings version. Read-only; cannot
+    be changed by scripts.
 - name: SMOOTH
   type: number
   value: '0x10'
@@ -20850,6 +20432,11 @@ constants:
   comment: Status flag (default FALSE) that causes the object to be deleted if it
     attempts to enter an unauthorized or full parcel. No-copy objects ignore this
     setting and remain in-world.
+- name: STATUS_DIE_ON_NO_REZZER
+  type: number
+  value: '0x1000'
+  comment: Status flag (default FALSE) that causes the object to be deleted if the
+    rezzing object or agent is not present.
 - name: STATUS_INTERNAL_ERROR
   type: number
   value: '1999'
@@ -21643,8 +21230,6 @@ builtin-types:
     tooltip: 'Boolean: represents a true or false value.'
   buffer:
     tooltip: Read-write binary data.
-  integer:
-    tooltip: 64-bit integer.
   never:
     tooltip: The empty type that contains no values.
   number:

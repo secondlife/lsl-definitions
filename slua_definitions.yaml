@@ -3051,7 +3051,8 @@ modules:
     typechecker: {checked: true}
   - name: normalize
     comment: Returns the normalized unit vector pointing the same direction as vec.
-      If <0, 0, 0>, return <NaN, NaN, NaN>.
+      If <0, 0, 0>, return <nan, nan, nan>.
+      Use ll.VecNorm if you want <0, 0, 0> to return <0, 0, 0>
     parameters:
     - name: vec
       comment: Vector to normalize.

@@ -1687,7 +1687,8 @@ math:
     tooltip: Returns the magnitude (geometric length) of vec.
   llVecNorm( vector vec ) -> vector:
     vec: Vector to normalize.
-    tooltip: Returns the normalized unit vector pointing the same direction as vec. If <0, 0, 0>, return <0, 0, 0>.
+    tooltip: Returns the normalized unit vector pointing the same direction as vec. If <0, 0, 0>, return <0, 0, 0>. In Lua, vector.normalize is a bit faster (fastcall), but <0, 0, 0> returns <nan, nan,
+      nan>
   llsRGB2Linear( vector color ) -> vector:
     color: Color vector in the sRGB colorspace to convert.
     tooltip: Returns a linear RGB colorspace vector converted from the sRGB colorspace argument.
@@ -1739,7 +1740,8 @@ math_3d:
     tooltip: Returns the magnitude (geometric length) of vec.
   llVecNorm( vector vec ) -> vector:
     vec: Vector to normalize.
-    tooltip: Returns the normalized unit vector pointing the same direction as vec. If <0, 0, 0>, return <0, 0, 0>.
+    tooltip: Returns the normalized unit vector pointing the same direction as vec. If <0, 0, 0>, return <0, 0, 0>. In Lua, vector.normalize is a bit faster (fastcall), but <0, 0, 0> returns <nan, nan,
+      nan>
 math_trig:
   llAcos( float val ) -> float:
     val: A number in the range [-1.0, 1.0].
@@ -3956,7 +3958,8 @@ vector:
     tooltip: Returns the magnitude (geometric length) of vec.
   llVecNorm( vector vec ) -> vector:
     vec: Vector to normalize.
-    tooltip: Returns the normalized unit vector pointing the same direction as vec. If <0, 0, 0>, return <0, 0, 0>.
+    tooltip: Returns the normalized unit vector pointing the same direction as vec. If <0, 0, 0>, return <0, 0, 0>. In Lua, vector.normalize is a bit faster (fastcall), but <0, 0, 0> returns <nan, nan,
+      nan>
   llsRGB2Linear( vector color ) -> vector:
     color: Color vector in the sRGB colorspace to convert.
     tooltip: Returns a linear RGB colorspace vector converted from the sRGB colorspace argument.
