@@ -868,7 +868,7 @@
         "learn_more_link": "https://create.roblox.com/docs/reference/engine/libraries/vector#magnitude"
     },
     "@sl-slua/global/vector.normalize": {
-        "documentation": "Returns the normalized unit vector pointing the same direction as vec. If <0, 0, 0>, return <NaN, NaN, NaN>.",
+        "documentation": "Returns the normalized unit vector pointing the same direction as vec. If <0, 0, 0>, return <nan, nan, nan>. Use ll.VecNorm if you want <0, 0, 0> to return <0, 0, 0>",
         "learn_more_link": "https://create.roblox.com/docs/reference/engine/libraries/vector#normalize"
     },
     "@sl-slua/global/vector.cross": {
@@ -2943,7 +2943,7 @@
         "learn_more_link": "https://wiki.secondlife.com/wiki/LlVecMag"
     },
     "@sl-slua/global/ll.VecNorm": {
-        "documentation": "Returns the normalized unit vector pointing the same direction as vec. If <0, 0, 0>, return <0, 0, 0>.",
+        "documentation": "Returns the normalized unit vector pointing the same direction as vec. If <0, 0, 0>, return <0, 0, 0>. In Lua, vector.normalize is a bit faster (fastcall), but <0, 0, 0> returns <nan, nan, nan>",
         "learn_more_link": "https://wiki.secondlife.com/wiki/LlVecNorm"
     },
     "@sl-slua/global/ll.VerifyRSA": {
@@ -5034,7 +5034,7 @@
         "learn_more_link": "https://wiki.secondlife.com/wiki/LlVecMag"
     },
     "@sl-slua/global/llcompat.VecNorm": {
-        "documentation": "Returns the normalized unit vector pointing the same direction as vec. If <0, 0, 0>, return <0, 0, 0>.",
+        "documentation": "Returns the normalized unit vector pointing the same direction as vec. If <0, 0, 0>, return <0, 0, 0>. In Lua, vector.normalize is a bit faster (fastcall), but <0, 0, 0> returns <nan, nan, nan>",
         "learn_more_link": "https://wiki.secondlife.com/wiki/LlVecNorm"
     },
     "@sl-slua/global/llcompat.VerifyRSA": {

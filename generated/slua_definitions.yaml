@@ -4198,7 +4198,8 @@ modules:
       comment: Vector to normalize.
     return-type: vector
     comment: Returns the normalized unit vector pointing the same direction as vec.
-      If <0, 0, 0>, return <NaN, NaN, NaN>.
+      If <0, 0, 0>, return <nan, nan, nan>. Use ll.VecNorm if you want <0, 0, 0> to
+      return <0, 0, 0>
     must-use: true
   - name: cross
     parameters:
@@ -9832,12 +9833,8 @@ modules:
       comment: Vector to normalize.
     return-type: vector
     comment: Returns the normalized unit vector pointing the same direction as vec.
-      If <0, 0, 0>, return <0, 0, 0>.
-    deprecated:
-      reason: It's a fastcall.
-      use: vector.normalize
-      selene-replace:
-      - vector.normalize(%1)
+      If <0, 0, 0>, return <0, 0, 0>. In Lua, vector.normalize is a bit faster (fastcall),
+      but <0, 0, 0> returns <nan, nan, nan>
     must-use: true
   - name: VerifyRSA
     parameters:
@@ -15733,7 +15730,8 @@ modules:
       comment: Vector to normalize.
     return-type: vector
     comment: Returns the normalized unit vector pointing the same direction as vec.
-      If <0, 0, 0>, return <0, 0, 0>.
+      If <0, 0, 0>, return <0, 0, 0>. In Lua, vector.normalize is a bit faster (fastcall),
+      but <0, 0, 0> returns <nan, nan, nan>
     deprecated: true
     must-use: true
   - name: VerifyRSA

@@ -1249,7 +1249,7 @@ declare ll: {
   UpdateKeyValue: (k: string, v: string, checked: boolean | number, original_value: string) -> uuid,
   VecDist: @[deprecated {use='vector.magnitude', reason="It's a fastcall."}](vec_a: vector, vec_b: vector) -> number,
   VecMag: @[deprecated {use='vector.magnitude', reason="It's a fastcall."}](vec: vector) -> number,
-  VecNorm: @[deprecated {use='vector.normalize', reason="It's a fastcall."}](vec: vector) -> vector,
+  VecNorm: (vec: vector) -> vector,
   VerifyRSA: (public_key: string, msg: string, signature: string, algorithm: string) -> boolean,
   VolumeDetect: (detect: boolean | number) -> (),
   WanderWithin: (origin: vector, dist: vector, options: list | CharacterWanderWithinParams) -> (),
